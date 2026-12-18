@@ -977,6 +977,44 @@
     });
   }
 
+  /* ---------- Lớp nền Leaflet: CartoDB Positron (chính) + Esri WorldStreetMap (dự phòng khi lỗi tile) ---------- */
+  function attachBasemapLayer(map, maxZoom = 19) {
+    let switchedToFallback = false;
+
+    const primaryLayer = L.tileLayer(
+      'https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png',
+      {
+        attribution:
+          '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>',
+        subdomains: 'abcd',
+        maxZoom
+      }
+    );
+
+    const fallbackLayer = L.tileLayer(
+      'https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}',
+      {
+        attribution: 'Tiles &copy; Esri',
+        maxZoom
+      }
+    );
+
+    primaryLayer.on('tileerror', () => {
+      if (switchedToFallback) return;
+      switchedToFallback = true;
+      if (map.hasLayer(primaryLayer)) {
+        map.removeLayer(primaryLayer);
+      }
+      fallbackLayer.addTo(map);
+      if (typeof fallbackLayer.bringToBack === 'function') {
+        fallbackLayer.bringToBack();
+      }
+    });
+
+    primaryLayer.addTo(map);
+    return { primaryLayer, fallbackLayer };
+  }
+
   /* ---------- Tab 1 Leaflet Map ---------- */
   function initDispatchMap() {
     const mapEl = document.getElementById('dispatch-map');
@@ -989,10 +1027,7 @@
       tap: true
     });
 
-    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
-      maxZoom: 19
-    }).addTo(state.dispatchMap);
+    attachBasemapLayer(state.dispatchMap, 19);
 
     state.dispatchLayerGroup = L.layerGroup().addTo(state.dispatchMap);
   }
@@ -1397,10 +1432,7 @@
       tap: true
     });
 
-    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
-      maxZoom: 18
-    }).addTo(state.heatmapMap);
+    attachBasemapLayer(state.heatmapMap, 18);
 
     state.heatMarkersGroup = L.layerGroup().addTo(state.heatmapMap);
   }
