@@ -977,24 +977,22 @@
     });
   }
 
-  /* ---------- Lớp nền Leaflet: CartoDB Positron (chính) + Esri WorldStreetMap (dự phòng khi lỗi tile) ---------- */
+  /* ---------- Lớp nền Leaflet: Esri WorldStreetMap (chính) + OpenStreetMap (dự phòng khi lỗi tile) ---------- */
   function attachBasemapLayer(map, maxZoom = 19) {
     let switchedToFallback = false;
 
     const primaryLayer = L.tileLayer(
-      'https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png',
+      'https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}',
       {
-        attribution:
-          '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>',
-        subdomains: 'abcd',
+        attribution: 'Tiles &copy; Esri',
         maxZoom
       }
     );
 
     const fallbackLayer = L.tileLayer(
-      'https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}',
+      'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
       {
-        attribution: 'Tiles &copy; Esri',
+        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
         maxZoom
       }
     );
