@@ -1,0 +1,27 @@
+{
+  "name": "Quản lý & Bản đồ Tư vấn Tuyển sinh VKU",
+  "short_name": "VKU Tuyển Sinh",
+  "description": "Ứng dụng điều phối lộ trình đoàn công tác và thống kê mật độ tuyển sinh THPT của Trường Đại học CNTT và Truyền thông Việt - Hàn (VKU).",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#F4F6FA",
+  "theme_color": "#0F294D",
+  "lang": "vi",
+  "categories": ["education", "productivity", "navigation"],
+  "icons": [
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0%25' stop-color='%23163663'/%3E%3Cstop offset='100%25' stop-color='%230B203D'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='512' height='512' rx='108' fill='url(%23g)'/%3E%3Cpath d='M328 512L512 328V404L404 512Z' fill='%23C8102E'/%3E%3Cpath d='M404 512L512 404V436L436 512Z' fill='%23E89B1C'/%3E%3Cpath d='M256 88C184.2 88 126 146.2 126 218C126 308 256 420 256 420C256 420 386 308 386 218C386 146.2 327.8 88 256 88Z' fill='%23FFFFFF'/%3E%3Ccircle cx='256' cy='214' r='68' fill='%23E89B1C'/%3E%3Ccircle cx='256' cy='214' r='52' fill='%23C8102E'/%3E%3C/svg%3E",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "data:image/png;base64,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",
+      "sizes": "180x180",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

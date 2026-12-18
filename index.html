@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Quản lý &amp; Bản đồ Tư vấn Tuyển sinh VKU</title>
+  <meta name="description" content="Hệ thống điều phối lộ trình 16 đoàn công tác tuyển sinh và bản đồ nhiệt thống kê mật độ nhập học 2021–2026 của Trường Đại học CNTT và Truyền thông Việt - Hàn (VKU).">
+
+  <!-- PWA & Mobile Home Screen Metadata -->
+  <meta name="theme-color" content="#0F294D">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="VKU Tuyển Sinh">
+  <meta name="format-detection" content="telephone=no">
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" sizes="180x180" href="data:image/png;base64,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">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230F294D'/%3E%3Cpath d='M32 10C22.6 10 15 17.6 15 27C15 39.2 32 54 32 54C32 54 49 39.2 49 27C49 17.6 41.4 10 32 10Z' fill='%23FFFFFF'/%3E%3Ccircle cx='32' cy='26' r='8' fill='%23C8102E'/%3E%3C/svg%3E">
+
+  <!-- Fonts: Be Vietnam Pro & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+
+  <!-- Bootstrap 5 & Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" crossorigin="anonymous">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" crossorigin="anonymous">
+
+  <!-- Leaflet CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css" rel="stylesheet" crossorigin="anonymous">
+
+  <!-- App Stylesheet -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="app-header sticky-top">
+      <div class="container-fluid px-2 px-sm-3 px-xl-4">
+        <div class="header-inner">
+          <div class="brand-group">
+            <div class="brand-emblem" aria-hidden="true">
+              <svg viewBox="0 0 40 40" width="36" height="36" fill="none">
+                <rect width="40" height="40" rx="10" fill="#0F294D"/>
+                <path d="M26 40L40 26V32L32 40H26Z" fill="#C8102E"/>
+                <path d="M32 40L40 32V35L35 40H32Z" fill="#E89B1C"/>
+                <path d="M20 7.5C14.75 7.5 10.5 11.75 10.5 17C10.5 23.7 20 32 20 32C20 32 29.5 23.7 29.5 17C29.5 11.75 25.25 7.5 20 7.5Z" fill="#FFFFFF"/>
+                <circle cx="20" cy="16.8" r="5" fill="#E89B1C"/>
+                <circle cx="20" cy="16.8" r="3.6" fill="#C8102E"/>
+              </svg>
+            </div>
+            <div class="brand-text">
+              <h1 class="brand-title">Quản lý &amp; Bản đồ Tư vấn Tuyển sinh VKU</h1>
+              <div class="brand-subtitle">
+                <span class="privacy-chip" title="Ứng dụng không sử dụng GPS hay thu thập vị trí thiết bị cá nhân">
+                  <i class="bi bi-shield-check" aria-hidden="true"></i>
+                  <span>Không theo dõi GPS cá nhân</span>
+                </span>
+                <span class="d-none d-md-inline text-muted-sep">•</span>
+                <span class="d-none d-md-inline">16 Đoàn công tác • Dữ liệu 2021–2026</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 2-Tab Navigation -->
+          <nav class="main-tabs-nav" aria-label="Điều hướng chính">
+            <ul class="nav nav-pills vku-tab-switcher" id="main-tabs" role="tablist">
+              <li class="nav-item" role="presentation">
+                <button
+                  class="nav-link active"
+                  id="tab-dispatch-btn"
+                  data-bs-toggle="pill"
+                  data-bs-target="#pane-dispatch"
+                  type="button"
+                  role="tab"
+                  aria-controls="pane-dispatch"
+                  aria-selected="true"
+                >
+                  <i class="bi bi-signpost-split" aria-hidden="true"></i>
+                  <span>Điều Phối &amp; Lộ Trình</span>
+                </button>
+              </li>
+              <li class="nav-item" role="presentation">
+                <button
+                  class="nav-link"
+                  id="tab-stats-btn"
+                  data-bs-toggle="pill"
+                  data-bs-target="#pane-stats"
+                  type="button"
+                  role="tab"
+                  aria-controls="pane-stats"
+                  aria-selected="false"
+                >
+                  <i class="bi bi-bar-chart-line" aria-hidden="true"></i>
+                  <span>Thống Kê Tỉnh &amp; Mật Độ</span>
+                </button>
+              </li>
+            </ul>
+          </nav>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="app-main container-fluid px-2 px-sm-3 px-xl-4 py-3">
+      <div class="tab-content" id="main-tab-content">
+        <!-- ============================================================
+             TAB 1: ĐIỀU PHỐI & TƯ VẤN LỘ TRÌNH
+             ============================================================ -->
+        <section
+          class="tab-pane fade show active"
+          id="pane-dispatch"
+          role="tabpanel"
+          aria-labelledby="tab-dispatch-btn"
+          tabindex="0"
+        >
+          <!-- Delegation Selector & Controls Bar -->
+          <div class="surface-card toolbar-card mb-3">
+            <div class="toolbar-grid">
+              <div class="toolbar-delegation">
+                <label for="delegation-select" class="field-label">
+                  <i class="bi bi-people-fill text-vku-navy" aria-hidden="true"></i>
+                  Chọn đoàn công tác (16 đoàn)
+                </label>
+                <select id="delegation-select" class="form-select vku-select" aria-label="Chọn đoàn công tác">
+                  <!-- Populated by app.js -->
+                </select>
+              </div>
+
+              <div class="toolbar-metrics" aria-label="Tóm tắt đoàn hiện tại">
+                <div class="mini-stat">
+                  <span class="mini-stat-label">Tổng trường</span>
+                  <strong class="mini-stat-value" id="stat-delegation-total">0</strong>
+                </div>
+                <div class="mini-stat">
+                  <span class="mini-stat-label">Đã xếp lịch</span>
+                  <strong class="mini-stat-value text-vku-navy" id="stat-delegation-assigned">0</strong>
+                </div>
+                <div class="mini-stat">
+                  <span class="mini-stat-label">Chờ xếp</span>
+                  <strong class="mini-stat-value text-vku-amber" id="stat-delegation-waiting">0</strong>
+                </div>
+                <div class="mini-stat">
+                  <span class="mini-stat-label">Quãng đường</span>
+                  <strong class="mini-stat-value text-vku-red" id="stat-delegation-km">0 km</strong>
+                </div>
+              </div>
+
+              <div class="toolbar-actions">
+                <span class="draft-indicator" id="draft-status" aria-live="polite">
+                  <i class="bi bi-cloud-check" aria-hidden="true"></i>
+                  <span>Đã lưu nháp cục bộ</span>
+                </span>
+                <div class="toolbar-btn-group">
+                  <button
+                    type="button"
+                    class="btn btn-outline-vku d-lg-none"
+                    id="btn-jump-map"
+                    title="Cuộn nhanh xuống bản đồ lộ trình"
+                  >
+                    <i class="bi bi-map" aria-hidden="true"></i>
+                    <span>Bản đồ</span>
+                  </button>
+                  <button
+                    type="button"
+                    class="btn btn-outline-vku"
+                    id="btn-reset-draft"
+                    title="Khôi phục lịch mặc định cho đoàn đang chọn"
+                  >
+                    <i class="bi bi-arrow-counterclockwise" aria-hidden="true"></i>
+                    <span>Đặt lại</span>
+                  </button>
+                  <button
+                    type="button"
+                    class="btn btn-vku-primary"
+                    id="btn-export-gas"
+                    data-bs-toggle="modal"
+                    data-bs-target="#gas-modal"
+                  >
+                    <i class="bi bi-table" aria-hidden="true"></i>
+                    <span>Đồng bộ Sheets</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Split Workspace: Left Planner | Right Sticky Leaflet Map -->
+          <div class="row g-3 align-items-start dispatch-layout">
+            <!-- Left Column: Logistics + Pool + 6-Day Schedule -->
+            <div class="col-12 col-lg-7 dispatch-left">
+              <!-- Logistics Card: Chỗ ăn / Chỗ ở -->
+              <section class="surface-card mb-3" aria-labelledby="heading-logistics">
+                <div class="card-section-header">
+                  <div>
+                    <h2 class="section-title" id="heading-logistics">
+                      <i class="bi bi-building-check text-vku-navy" aria-hidden="true"></i>
+                      Hậu cần đoàn <span id="logistics-doan-badge" class="code-pill">DN.A</span>
+                    </h2>
+                    <p class="section-caption mb-0" id="delegation-region-desc">Khu vực phụ trách</p>
+                  </div>
+                  <span class="autosave-hint">Tự động lưu theo mã đoàn</span>
+                </div>
+
+                <div class="row g-2 g-sm-3 mt-1">
+                  <div class="col-12 col-md-6">
+                    <label for="input-lodging" class="field-label">
+                      <i class="bi bi-house-door" aria-hidden="true"></i>
+                      Chỗ ở (Khách sạn / Nhà nghỉ)
+                    </label>
+                    <textarea
+                      id="input-lodging"
+                      class="form-control vku-input"
+                      rows="2"
+                      placeholder="Nhập địa chỉ khách sạn, số phòng dự kiến, điện thoại lễ tân..."
+                    ></textarea>
+                  </div>
+                  <div class="col-12 col-md-6">
+                    <label for="input-dining" class="field-label">
+                      <i class="bi bi-cup-hot" aria-hidden="true"></i>
+                      Chỗ ăn (Quán ăn / Điểm dừng chân)
+                    </label>
+                    <textarea
+                      id="input-dining"
+                      class="form-control vku-input"
+                      rows="2"
+                      placeholder="Nhập địa điểm ăn trưa/tối, ghi chú suất ăn của đoàn..."
+                    ></textarea>
+                  </div>
+                </div>
+              </section>
+
+              <!-- Waiting Schools Pool -->
+              <section class="surface-card mb-3" aria-labelledby="heading-pool">
+                <div class="card-section-header flex-wrap gap-2">
+                  <div class="d-flex align-items-center gap-2">
+                    <h2 class="section-title mb-0" id="heading-pool">
+                      <i class="bi bi-inbox text-vku-amber" aria-hidden="true"></i>
+                      Danh sách trường chờ
+                    </h2>
+                    <span class="count-badge" id="pool-count">0</span>
+                  </div>
+                  <div class="search-wrap">
+                    <i class="bi bi-search search-icon" aria-hidden="true"></i>
+                    <input
+                      type="search"
+                      id="school-search"
+                      class="form-control vku-search"
+                      placeholder="Tìm mã trường (001) hoặc tên..."
+                      aria-label="Tìm kiếm trường THPT trong danh sách chờ"
+                    >
+                  </div>
+                </div>
+                <p class="drag-tip mb-2">
+                  <i class="bi bi-hand-index-thumb" aria-hidden="true"></i>
+                  Kéo biểu tượng <strong>⋮⋮</strong> để thả vào Ngày 1–6 (hỗ trợ cảm ứng), hoặc dùng nút <strong>Chuyển</strong> trên màn hình nhỏ.
+                </p>
+                <div
+                  id="pool-list"
+                  class="sortable-list pool-list"
+                  data-day="pool"
+                  aria-label="Danh sách trường chờ xếp lịch"
+                >
+                  <!-- Rendered by app.js -->
+                </div>
+              </section>
+
+              <!-- 5 Main Days + Day 6 Backup -->
+              <section aria-labelledby="heading-days">
+                <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2 px-1">
+                  <h2 class="section-title mb-0" id="heading-days">
+                    <i class="bi bi-calendar3-week text-vku-navy" aria-hidden="true"></i>
+                    Khung phân bổ 5 ngày chính + Ngày 6 dự phòng
+                  </h2>
+                  <span class="text-muted small">Bấm <strong>Maps</strong> dưới mỗi ngày để mở tuyến Google Maps</span>
+                </div>
+
+                <div class="days-grid" id="days-grid">
+                  <!-- 6 Day cards rendered by app.js -->
+                </div>
+              </section>
+            </div>
+
+            <!-- Right Column: Sticky Interactive Leaflet Map -->
+            <div class="col-12 col-lg-5 dispatch-right" id="dispatch-map-section">
+              <div class="surface-card map-card sticky-map-card">
+                <div class="map-card-header">
+                  <div>
+                    <h2 class="section-title mb-0">
+                      <i class="bi bi-geo-alt-fill text-vku-red" aria-hidden="true"></i>
+                      Bản đồ lộ trình <span id="map-doan-label">DN.A</span>
+                    </h2>
+                    <p class="section-caption mb-0">Tuyến đường nối thứ tự trường THPT theo từng ngày</p>
+                  </div>
+                  <button
+                    type="button"
+                    class="btn btn-icon-vku"
+                    id="btn-fit-dispatch-map"
+                    title="Căn chỉnh vừa tất cả trường của đoàn"
+                    aria-label="Căn chỉnh bản đồ vừa tất cả trường"
+                  >
+                    <i class="bi bi-arrows-fullscreen" aria-hidden="true"></i>
+                  </button>
+                </div>
+
+                <!-- Day Filter Chips -->
+                <div class="map-filter-bar" id="map-day-filters" role="group" aria-label="Lọc ngày hiển thị trên bản đồ">
+                  <!-- Populated by app.js -->
+                </div>
+
+                <!-- Map Viewport -->
+                <div class="map-frame">
+                  <div id="dispatch-map" class="leaflet-canvas dispatch-map-canvas" role="region" aria-label="Bản đồ lộ trình tư vấn tuyển sinh"></div>
+                </div>
+
+                <!-- Legend Footer -->
+                <div class="map-legend-footer" id="dispatch-map-legend">
+                  <span class="legend-item"><span class="legend-dot" style="--dot-color:#1B498A"></span>N1</span>
+                  <span class="legend-item"><span class="legend-dot" style="--dot-color:#C8102E"></span>N2</span>
+                  <span class="legend-item"><span class="legend-dot" style="--dot-color:#0F766E"></span>N3</span>
+                  <span class="legend-item"><span class="legend-dot" style="--dot-color:#D97706"></span>N4</span>
+                  <span class="legend-item"><span class="legend-dot" style="--dot-color:#0284C7"></span>N5</span>
+                  <span class="legend-item"><span class="legend-dot" style="--dot-color:#4F46E5"></span>N6 Dự phòng</span>
+                  <span class="legend-item"><span class="legend-dot" style="--dot-color:#64748B"></span>Chờ</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============================================================
+             TAB 2: THỐNG KÊ TỈNH & MẬT ĐỘ
+             ============================================================ -->
+        <section
+          class="tab-pane fade"
+          id="pane-stats"
+          role="tabpanel"
+          aria-labelledby="tab-stats-btn"
+          tabindex="0"
+        >
+          <!-- 4 KPI Cards -->
+          <div class="row g-2 g-sm-3 mb-3" aria-label="Chỉ số tổng quan tuyển sinh">
+            <div class="col-6 col-xl-3">
+              <article class="kpi-card">
+                <div class="kpi-top">
+                  <span class="kpi-label">Tổng nhập học 2021–2026</span>
+                  <span class="kpi-icon kpi-icon-navy" aria-hidden="true"><i class="bi bi-mortarboard-fill"></i></span>
+                </div>
+                <div class="kpi-value" id="kpi-total-value">0</div>
+                <div class="kpi-sub" id="kpi-total-sub">Toàn trường VKU</div>
+              </article>
+            </div>
+
+            <div class="col-6 col-xl-3">
+              <article class="kpi-card">
+                <div class="kpi-top">
+                  <span class="kpi-label">Nhập học năm 2026</span>
+                  <span class="kpi-icon kpi-icon-red" aria-hidden="true"><i class="bi bi-graph-up-arrow"></i></span>
+                </div>
+                <div class="kpi-value" id="kpi-2026-value">0</div>
+                <div class="kpi-sub" id="kpi-2026-sub">+0% so với 2025</div>
+              </article>
+            </div>
+
+            <div class="col-6 col-xl-3">
+              <article class="kpi-card">
+                <div class="kpi-top">
+                  <span class="kpi-label">Trường THPT khảo sát</span>
+                  <span class="kpi-icon kpi-icon-teal" aria-hidden="true"><i class="bi bi-buildings-fill"></i></span>
+                </div>
+                <div class="kpi-value" id="kpi-schools-value">0</div>
+                <div class="kpi-sub" id="kpi-schools-sub">16 đoàn công tác</div>
+              </article>
+            </div>
+
+            <div class="col-6 col-xl-3">
+              <article class="kpi-card">
+                <div class="kpi-top">
+                  <span class="kpi-label" id="kpi-share-label">Tỉnh đóng góp cao nhất</span>
+                  <span class="kpi-icon kpi-icon-amber" aria-hidden="true"><i class="bi bi-award-fill"></i></span>
+                </div>
+                <div class="kpi-value kpi-value-sm" id="kpi-share-value">—</div>
+                <div class="kpi-sub" id="kpi-share-sub">Chiếm 0% toàn trường</div>
+              </article>
+            </div>
+          </div>
+
+          <!-- Split Analytics Layout: Left Bar Chart | Right Heatmap + Province Selector + Table -->
+          <div class="row g-3 align-items-start">
+            <!-- Left Column: Chart.js Bar Chart 2021-2026 -->
+            <div class="col-12 col-lg-6">
+              <section class="surface-card chart-card" aria-labelledby="chart-title">
+                <div class="card-section-header flex-wrap gap-2">
+                  <div>
+                    <h2 class="section-title mb-0" id="chart-title">
+                      Số lượng nhập học 2021–2026 — Toàn trường VKU
+                    </h2>
+                    <p class="section-caption mb-0" id="chart-subtitle">
+                      Tổng hợp số thí sinh nhập học qua 6 năm tuyển sinh (đơn vị: sinh viên)
+                    </p>
+                  </div>
+                  <button
+                    type="button"
+                    class="btn btn-outline-vku btn-sm-reset d-none"
+                    id="btn-reset-province"
+                  >
+                    <i class="bi bi-globe2" aria-hidden="true"></i>
+                    <span>Xem toàn trường</span>
+                  </button>
+                </div>
+
+                <div class="chart-stage">
+                  <canvas id="enrollment-chart" aria-label="Biểu đồ cột số lượng nhập học VKU từ 2021 đến 2026" role="img"></canvas>
+                </div>
+
+                <!-- 6-Year Exact Figures Strip (Easy reading on mobile) -->
+                <div class="year-strip" id="chart-year-strip" aria-label="Số liệu chi tiết từng năm 2021 đến 2026">
+                  <!-- Rendered by app.js -->
+                </div>
+              </section>
+            </div>
+
+            <!-- Right Column: Leaflet Heatmap + Province Dropdown + Province Table -->
+            <div class="col-12 col-lg-6 d-flex flex-column gap-3">
+              <!-- Heatmap & Province Filter Card -->
+              <section class="surface-card map-card" aria-labelledby="heading-heatmap">
+                <div class="heatmap-controls">
+                  <div class="heatmap-title-block">
+                    <h2 class="section-title mb-0" id="heading-heatmap">
+                      <i class="bi bi-fire text-vku-red" aria-hidden="true"></i>
+                      Bản đồ nhiệt mật độ tuyển sinh
+                    </h2>
+                    <p class="section-caption mb-0">Chọn tỉnh để lọc biểu đồ cột bên trái &amp; phóng bản đồ</p>
+                  </div>
+
+                  <div class="heatmap-selects">
+                    <div class="flex-grow-1">
+                      <label for="province-select" class="visually-hidden">Chọn tỉnh/thành phố</label>
+                      <select id="province-select" class="form-select vku-select" aria-label="Chọn tỉnh hoặc thành phố">
+                        <!-- Populated by app.js -->
+                      </select>
+                    </div>
+                    <div>
+                      <label for="heatmap-year-select" class="visually-hidden">Chọn kỳ dữ liệu nhiệt</label>
+                      <select id="heatmap-year-select" class="form-select vku-select vku-select-compact" aria-label="Kỳ dữ liệu bản đồ nhiệt">
+                        <option value="total" selected>Tổng 21–26</option>
+                        <option value="2026">Năm 2026</option>
+                        <option value="2025">Năm 2025</option>
+                        <option value="2024">Năm 2024</option>
+                        <option value="2023">Năm 2023</option>
+                        <option value="2022">Năm 2022</option>
+                        <option value="2021">Năm 2021</option>
+                      </select>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="map-frame">
+                  <div id="heatmap-map" class="leaflet-canvas heatmap-map-canvas" role="region" aria-label="Bản đồ nhiệt mật độ nhập học theo tỉnh và trường THPT"></div>
+                </div>
+
+                <div class="heatmap-legend-bar">
+                  <span class="small text-muted">Mật độ nhập học:</span>
+                  <div class="heat-gradient-wrap">
+                    <span>Thấp</span>
+                    <span class="heat-gradient-bar" aria-hidden="true"></span>
+                    <span>Cao</span>
+                  </div>
+                </div>
+              </section>
+
+              <!-- Province Data Table Card -->
+              <section class="surface-card table-card" aria-labelledby="heading-province-table">
+                <div class="card-section-header flex-wrap gap-2">
+                  <div>
+                    <h2 class="section-title mb-0" id="heading-province-table">
+                      <i class="bi bi-table text-vku-navy" aria-hidden="true"></i>
+                      Bảng số liệu nhập học theo tỉnh
+                    </h2>
+                    <p class="section-caption mb-0">Bấm trực tiếp vào tên tỉnh để đối chiếu biểu đồ cột 2021–2026</p>
+                  </div>
+                  <span class="count-badge" id="province-count-badge">0 tỉnh</span>
+                </div>
+
+                <div class="table-responsive vku-table-wrap">
+                  <table class="table vku-table align-middle mb-0" id="province-table">
+                    <thead>
+                      <tr>
+                        <th scope="col">Tỉnh / Thành phố</th>
+                        <th scope="col" class="text-end">Trường</th>
+                        <th scope="col" class="text-end d-none d-sm-table-cell">2024</th>
+                        <th scope="col" class="text-end">2025</th>
+                        <th scope="col" class="text-end">2026</th>
+                        <th scope="col" class="text-end">Tổng 21–26</th>
+                      </tr>
+                    </thead>
+                    <tbody id="province-table-body">
+                      <!-- Rendered by app.js -->
+                    </tbody>
+                  </table>
+                </div>
+              </section>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <!-- Subtle Footer -->
+    <footer class="app-footer">
+      <div class="container-fluid px-2 px-sm-3 px-xl-4 d-flex flex-wrap justify-content-between align-items-center gap-2">
+        <span>Trường Đại học CNTT và Truyền thông Việt - Hàn (VKU) • Bản đồ Tư vấn Tuyển sinh</span>
+        <span>Sẵn sàng kết nối Google Sheets qua Google Apps Script (<code>@vku.udn.vn</code>)</span>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Modal: Google Apps Script / JSON Export -->
+  <div class="modal fade" id="gas-modal" tabindex="-1" aria-labelledby="gas-modal-title" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg modal-dialog-scrollable">
+      <div class="modal-content vku-modal">
+        <div class="modal-header">
+          <div>
+            <h2 class="modal-title fs-5 fw-bold mb-0" id="gas-modal-title">
+              <i class="bi bi-filetype-json text-vku-navy me-1" aria-hidden="true"></i>
+              Dữ liệu Nháp &amp; Kết nối Google Sheets (GAS)
+            </h2>
+            <p class="small text-muted mb-0">Chuẩn JSON sẵn sàng đẩy về Google Apps Script tài khoản <code>@vku.udn.vn</code></p>
+          </div>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Đóng"></button>
+        </div>
+        <div class="modal-body">
+          <div class="gas-note mb-3">
+            <i class="bi bi-info-circle-fill text-vku-navy" aria-hidden="true"></i>
+            <div>
+              <strong>Ghi chú tích hợp:</strong> Mã trường luôn được lưu dạng chuỗi 3 chữ số (VD: <code>"001"</code>) để giữ nguyên số 0 đầu khi ghi vào Google Sheets. Cấu hình endpoint tại <code>VKU_CONFIG.GAS_ENDPOINT_URL</code> trong <code>app.js</code>.
+            </div>
+          </div>
+          <label for="gas-json-preview" class="field-label">Payload JSON đoàn đang chọn (<span id="gas-modal-doan">DN.A</span>)</label>
+          <pre id="gas-json-preview" class="json-preview"></pre>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline-vku" data-bs-dismiss="modal">Đóng</button>
+          <button type="button" class="btn btn-vku-primary" id="btn-copy-json">
+            <i class="bi bi-clipboard-check" aria-hidden="true"></i>
+            <span>Sao chép JSON</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div class="toast-container position-fixed bottom-0 end-0 p-3" id="app-toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Scripts: Bootstrap 5, Leaflet, Leaflet.heat, Chart.js, SortableJS, App -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/leaflet.heat@0.2.0/dist/leaflet-heat.min.js" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/sortablejs@1.15.2/Sortable.min.js" crossorigin="anonymous"></script>
+  <script src="app.js"></script>
+</body>
+</html>
